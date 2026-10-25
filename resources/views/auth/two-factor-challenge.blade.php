@@ -9,3 +9,8 @@
     </x-partials.authentication-card>
 @endsection
            
+
+zip -r erpschool.zip ERPSchool/ \
+  -x "*/node_modules/*" \
+     "*/.git/*" \
+     "*/vendor/*"
