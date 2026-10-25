@@ -1,6 +1,6 @@
-# Skuul
+# ERPSchool
 
-Skuul is a school management application. It manages organizations and campuses,
+ERPSchool is a school management application. It manages organizations and campuses,
 student records, academic calendars, attendance, gradebooks, timetables, fees,
 and reports. It also supports family access, student care, staff operations,
 programmes, facilities, boarding, and library records.
@@ -135,5 +135,5 @@ Each operator must complete the deployment and recovery checks in [Backups and m
 
 ## License
 
-Skuul uses the [MIT license](LICENSE). The original project was inspired by
+ERPSchool uses the [MIT license](LICENSE). The original project was inspired by
 [4jean/lavSMS](https://github.com/4jean/lavSMS).
