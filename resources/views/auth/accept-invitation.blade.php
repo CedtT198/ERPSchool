@@ -9,8 +9,8 @@
     >
         <x-display-validation-errors />
         <livewire:auth.accept-invitation-form :token="$token" :user="$user" />
-        <x-slot:footer>
+        <!-- <x-slot:footer>
             This link works one time only. If it stops working, ask your school's administrator for a new invitation.
-        </x-slot:footer>
+        </x-slot:footer> -->
     </x-partials.authentication-card>
 @endsection
