@@ -272,3 +272,57 @@ input[type="radio"] {
         }
     }
 }
+
+
+/* Skuul white-and-blue theme: use only white, black and #009AFF. */
+/* :root,
+.dark {
+    color-scheme: light;
+    --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+    --primary: 202.4 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 100%;
+    --secondary-foreground: 0 0% 0%;
+    --muted: 0 0% 100%;
+    --muted-foreground: 0 0% 0%;
+    --accent: 202.4 100% 50%;
+    --accent-foreground: 0 0% 0%;
+    --border: 0 0% 0%;
+    --input: 0 0% 0%;
+    --ring: 202.4 100% 50%;
+    --destructive: 0 0% 0%;
+    --destructive-text: 0 0% 0%;
+} */
+
+/* Neutralize legacy tinted surfaces and status colors across the application. */
+/* .dark body,
+body {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.bg-amber-50, .bg-amber-50\/50, .dark\:bg-amber-950\/10,
+.bg-amber-500\/10, .bg-amber-500\/20,
+.bg-orange-500\/10, .bg-emerald-500\/10,
+.bg-green-50, .bg-green-100, .bg-emerald-50,
+.bg-muted, .bg-muted\/20, .bg-muted\/40, .bg-muted\/50 {
+    background-color: #ffffff !important;
+}
+
+.text-amber-600, .text-amber-700, .text-amber-800, .text-amber-900,
+.text-orange-600, .text-emerald-600, .text-emerald-700,
+.text-green-600, .text-green-700,
+.dark\:text-amber-300, .dark\:text-amber-400,
+.dark\:text-emerald-300, .dark\:text-emerald-400 {
+    color: #000000 !important;
+}
+
+.bg-amber-500, .bg-orange-500, .bg-emerald-500, .bg-green-500,
+.text-primary, .fill-primary {
+    color: #009AFF;
+} */
