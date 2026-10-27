@@ -17,12 +17,12 @@
             <span>{{ __('Search') }}</span>
             <kbd class="ml-2 hidden rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] sm:inline-block">{{ __('Ctrl') }} K</kbd>
         </button>
-
+<!-- 
         <april:button variant="ghost" size="icon" class="hidden sm:inline-flex" type="button"
             @click="fullScreen = !fullScreen; fullScreen == true ? document.documentElement.requestFullscreen() : document.exitFullscreen()">
             <x-lucide-maximize class="size-4" />
             <p class="sr-only">Full screen mode</p>
-        </april:button>
+        </april:button> -->
 
         <april:dropdown-menu>
             <slot:trigger>
