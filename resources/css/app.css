@@ -1,37 +1,80 @@
 @import "tailwindcss";
 @import "../../vendor/yungifez/april-ui/resources/css/april.css";
 
-/* ===== Thème blanc / noir (mode clair) =====
-   Surcharge les variables d'April UI. Doit rester APRÈS l'@import ci-dessus. */
-:root {
-    /* Fonds → blanc */
+/* ===== THÈME #009AFF =====
+   Clair  : fond blanc, texte noir, boutons #009AFF
+   Sombre : fond noir, texte blanc, boutons #009AFF
+   #009AFF = hsl(204 100% 50%). Ce bloc doit rester APRÈS l'@import d'April UI. */
+:root:not(.dark) {
     --background: 0 0% 100%;
+    --foreground: 0 0% 0%;
     --card: 0 0% 100%;
+    --card-foreground: 0 0% 0%;
     --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 0%;
+
+    --primary: 204 100% 50%;
+    --primary-foreground: 0 0% 0%;
     --secondary: 0 0% 96%;
+    --secondary-foreground: 0 0% 0%;
     --muted: 0 0% 96%;
-    --accent: 0 0% 96%;
+    --muted-foreground: 0 0% 38%;
+    --accent: 204 100% 95%;
+    --accent-foreground: 0 0% 0%;
+
+    --border: 0 0% 88%;
+    --input: 0 0% 88%;
+
     --sidebar-background: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
+    --sidebar-foreground: 0 0% 0%;
+    --sidebar-primary: 204 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 204 100% 95%;
+    --sidebar-accent-foreground: 0 0% 0%;
+    --sidebar-border: 0 0% 88%;
+    --sidebar-ring: 204 100% 50%;
 
-    /* Boutons orange → noir */
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
-    --sidebar-primary: 0 0% 0%;
-    --sidebar-primary-foreground: 0 0% 100%;
+    --chart-1: hsl(204 100% 50%);
+    --chart-2: hsl(204 100% 32%);
+    --chart-3: hsl(204 70% 68%);
+    --chart-4: hsl(0 0% 35%);
+    --chart-5: hsl(0 0% 68%);
+}
 
-    /* Texte et bordures neutres */
-    --foreground: 0 0% 4%;
-    --card-foreground: 0 0% 4%;
-    --popover-foreground: 0 0% 4%;
-    --muted-foreground: 0 0% 40%;
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --sidebar-border: 0 0% 89%;
-    --sidebar-foreground: 0 0% 4%;
-    --sidebar-accent-foreground: 0 0% 4%;
-    --accent-foreground: 0 0% 4%;
-    --secondary-foreground: 0 0% 4%;
+.dark {
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 5%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 5%;
+    --popover-foreground: 0 0% 100%;
+
+    --primary: 204 100% 50%;
+    --primary-foreground: 0 0% 0%;
+    --secondary: 0 0% 12%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 0 0% 12%;
+    --muted-foreground: 0 0% 65%;
+    --accent: 204 60% 16%;
+    --accent-foreground: 0 0% 100%;
+
+    --border: 0 0% 18%;
+    --input: 0 0% 18%;
+
+    --sidebar-background: 0 0% 0%;
+    --sidebar-foreground: 0 0% 100%;
+    --sidebar-primary: 204 100% 50%;
+    --sidebar-primary-foreground: 0 0% 0%;
+    --sidebar-accent: 204 60% 16%;
+    --sidebar-accent-foreground: 0 0% 100%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 204 100% 50%;
+
+    --chart-1: hsl(204 100% 50%);
+    --chart-2: hsl(204 100% 68%);
+    --chart-3: hsl(204 70% 36%);
+    --chart-4: hsl(0 0% 75%);
+    --chart-5: hsl(0 0% 45%);
 }
 
 @source "../../resources/**/*.blade.php";
@@ -165,14 +208,14 @@
 }
 
 .dark {
-    --ring: var(--primary-foreground);
+    --ring: var(--foreground);
 }
 
 /* Match native checkbox size and color to custom controls.
    Exclude switches, which draw their own tracks. Override utilities outside layers. */
 input[type="checkbox"]:not([role="switch"]),
 input[type="radio"] {
-    accent-color: hsl(var(--foreground));
+    accent-color: hsl(var(--primary));
     width: 1rem;
     height: 1rem;
 }
