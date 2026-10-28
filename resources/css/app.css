@@ -1,6 +1,39 @@
 @import "tailwindcss";
 @import "../../vendor/yungifez/april-ui/resources/css/april.css";
 
+/* ===== Thème blanc / noir (mode clair) =====
+   Surcharge les variables d'April UI. Doit rester APRÈS l'@import ci-dessus. */
+:root {
+    /* Fonds → blanc */
+    --background: 0 0% 100%;
+    --card: 0 0% 100%;
+    --popover: 0 0% 100%;
+    --secondary: 0 0% 96%;
+    --muted: 0 0% 96%;
+    --accent: 0 0% 96%;
+    --sidebar-background: 0 0% 100%;
+    --sidebar-accent: 0 0% 96%;
+
+    /* Boutons orange → noir */
+    --primary: 0 0% 0%;
+    --primary-foreground: 0 0% 100%;
+    --sidebar-primary: 0 0% 0%;
+    --sidebar-primary-foreground: 0 0% 100%;
+
+    /* Texte et bordures neutres */
+    --foreground: 0 0% 4%;
+    --card-foreground: 0 0% 4%;
+    --popover-foreground: 0 0% 4%;
+    --muted-foreground: 0 0% 40%;
+    --border: 0 0% 89%;
+    --input: 0 0% 89%;
+    --sidebar-border: 0 0% 89%;
+    --sidebar-foreground: 0 0% 4%;
+    --sidebar-accent-foreground: 0 0% 4%;
+    --accent-foreground: 0 0% 4%;
+    --secondary-foreground: 0 0% 4%;
+}
+
 @source "../../resources/**/*.blade.php";
 @source "../../app/**/*.php";
 
@@ -27,7 +60,7 @@
    Keep these rules outside layers to override Tailwind utilities. */
 [data-slot="button"].text-primary,
 [data-slot="editor-content"] .tiptap a {
-    color: hsl(var(--primary-foreground));
+    color: hsl(var(--foreground));
 }
 
 /* Notice content is sanitized to this small set of tags before it is stored.
@@ -102,7 +135,7 @@
 }
 
 .rich-text a {
-    color: hsl(var(--primary-foreground));
+    color: hsl(var(--foreground));
     text-decoration: underline;
     text-underline-offset: 2px;
 }
@@ -128,7 +161,7 @@
 /* Use the foreground token for focus rings to meet 3:1 contrast in both themes.
    Keep these rules outside layers to override Tailwind utilities. */
 :root {
-    --ring: var(--primary-foreground);
+    --ring: var(--foreground);
 }
 
 .dark {
@@ -139,7 +172,7 @@
    Exclude switches, which draw their own tracks. Override utilities outside layers. */
 input[type="checkbox"]:not([role="switch"]),
 input[type="radio"] {
-    accent-color: hsl(var(--primary-foreground));
+    accent-color: hsl(var(--foreground));
     width: 1rem;
     height: 1rem;
 }
@@ -271,35 +304,4 @@ input[type="radio"] {
             font-size: 1rem;
         }
     }
-}
-
-:root {
-    /* Fonds → blanc */
-    --background: 0 0% 100%;
-    --card: 0 0% 100%;
-    --popover: 0 0% 100%;
-    --secondary: 0 0% 96%;
-    --muted: 0 0% 96%;
-    --accent: 0 0% 96%;
-    --sidebar-background: 0 0% 100%;
-    --sidebar-accent: 0 0% 96%;
-
-    /* Boutons orange → noir */
-    --primary: 0 0% 0%;
-    --primary-foreground: 0 0% 100%;
-    --sidebar-primary: 0 0% 0%;
-    --sidebar-primary-foreground: 0 0% 100%;
-
-    /* Texte et bordures, sans teinte verte */
-    --foreground: 0 0% 4%;
-    --card-foreground: 0 0% 4%;
-    --popover-foreground: 0 0% 4%;
-    --muted-foreground: 0 0% 40%;
-    --border: 0 0% 89%;
-    --input: 0 0% 89%;
-    --sidebar-border: 0 0% 89%;
-    --sidebar-foreground: 0 0% 4%;
-    --sidebar-accent-foreground: 0 0% 4%;
-    --accent-foreground: 0 0% 4%;
-    --secondary-foreground: 0 0% 4%;
 }
