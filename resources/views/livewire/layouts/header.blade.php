@@ -1,5 +1,5 @@
 <header
-    class="sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-2 border-b bg-background/95 px-4 backdrop-blur md:px-6">
+    class="navbar-black sticky top-0 z-30 flex h-14 w-full items-center justify-between gap-2 border-b bg-background px-4 text-foreground md:px-6">
     <div class="flex min-w-0 items-center gap-2">
         {{-- Prevent the mobile menu trigger from shrinking below its usable width. --}}
         <april:sidebar-trigger class="size-11 shrink-0 select-none" />
@@ -17,12 +17,12 @@
             <span>{{ __('Search') }}</span>
             <kbd class="ml-2 hidden rounded border bg-background px-1.5 py-0.5 font-mono text-[10px] sm:inline-block">{{ __('Ctrl') }} K</kbd>
         </button>
-<!-- 
+
         <april:button variant="ghost" size="icon" class="hidden sm:inline-flex" type="button"
             @click="fullScreen = !fullScreen; fullScreen == true ? document.documentElement.requestFullscreen() : document.exitFullscreen()">
             <x-lucide-maximize class="size-4" />
             <p class="sr-only">Full screen mode</p>
-        </april:button> -->
+        </april:button>
 
         <april:dropdown-menu>
             <slot:trigger>
