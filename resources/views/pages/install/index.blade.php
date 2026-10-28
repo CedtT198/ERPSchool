@@ -6,7 +6,7 @@
     <div class="min-h-screen bg-muted/30 px-4 py-10 sm:px-6">
         <div class="mx-auto w-full max-w-3xl">
             <div class="mb-8 text-center">
-                <img src="{{ asset(config('app.logo')) }}" alt="{{ config('app.name') }} logo" class="mx-auto mb-4 h-16 w-16 rounded-2xl border bg-background object-cover shadow-lg">
+                <img src="{{ asset(config('app.logo')) }}" alt="{{ config('app.name') }} logo" class="mx-auto mb-4 h-16 w-16 object-contain">
                 <p class="text-sm font-semibold uppercase text-muted-foreground">{{ config('app.name') }}</p>
                 <h1 class="mt-3 text-3xl font-semibold tracking-tight">Install ERPSchool</h1>
                 <p class="mx-auto mt-2 max-w-xl text-muted-foreground">Create the first System Administrator account, organization, and campus.</p>
