@@ -27,7 +27,13 @@ class EnsureAcademicYearIsSet
 
     private function hasExplicitAcademicYear(Request $request): bool
     {
-        if (!$request->routeIs('course-offerings.create')) {
+        // Setup flows pass the year explicitly so staff can configure a future
+        // draft year without switching the whole application to that year.
+        if (!$request->routeIs(
+            'course-offerings.create',
+            'course-offerings.bulk-create',
+            'course-offerings.bulk-create.form',
+        )) {
             return false;
         }
 
