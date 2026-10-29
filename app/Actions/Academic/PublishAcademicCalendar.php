@@ -9,7 +9,6 @@ use App\Exceptions\InvalidValueException;
 use App\Models\AcademicPeriod;
 use App\Models\AcademicYear;
 use App\Models\User;
-use App\Services\AcademicYear\AcademicYearService;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 
@@ -18,7 +17,6 @@ class PublishAcademicCalendar
     public function __construct(
         private ChangeAcademicPeriodStatus $lifecycle,
         private RecordAuditEvent $auditor,
-        private AcademicYearService $academicYears,
     ) {}
 
     public function publish(AcademicYear $academicYear, ?User $actor = null): AcademicYear
@@ -53,27 +51,8 @@ class PublishAcademicCalendar
                 $actor,
             );
 
-            $this->openSchoolOnThisYearWhenItHasNone($academicYear);
-
             return $academicYear->refresh();
         }, attempts: 3);
-    }
-
-    /**
-     * Give a school its first working year.
-     *
-     * Without a school default, nobody can pick a working year, because the
-     * picker only shows once one is resolved. An existing default is kept.
-     */
-    private function openSchoolOnThisYearWhenItHasNone(AcademicYear $academicYear): void
-    {
-        $school = $academicYear->school()->first();
-
-        if ($school === null || $school->academic_year_id !== null) {
-            return;
-        }
-
-        $this->academicYears->setSchoolDefaultAcademicYear($academicYear);
     }
 
     private function publishPeriod(AcademicPeriod $period, ?User $actor): void
