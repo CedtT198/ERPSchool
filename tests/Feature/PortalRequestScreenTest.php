@@ -232,6 +232,18 @@ class PortalRequestScreenTest extends TestCase
         $component->call('check')->assertNotDispatched('portal-request-arrived');
     }
 
+    public function test_requests_already_waiting_are_announced_once_when_staff_arrive(): void
+    {
+        $this->authorized_user(['read portal request']);
+        $this->request($this->enrollment(), 'A copy of the result slip');
+
+        Livewire::test(PortalRequestAlert::class)
+            ->call('check')
+            ->assertDispatched('portal-request-arrived', count: 1)
+            ->call('check')
+            ->assertNotDispatched('portal-request-arrived');
+    }
+
     public function test_the_school_inbox_starts_empty(): void
     {
         $this->authorized_user(['read portal request']);
