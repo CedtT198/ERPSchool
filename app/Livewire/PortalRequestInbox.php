@@ -110,6 +110,9 @@ class PortalRequestInbox extends Component
 
         unset($this->statusesByRequest[$requestId], $this->responsesByRequest[$requestId]);
         $this->feedback = 'Request status updated to '.strtolower($nextStatus->label()).'.';
+
+        // Keep the sidebar counter in step without waiting for the next check.
+        $this->dispatch('portal-requests-counted', count: $this->inbox->waitingCount());
     }
 
     public function render(): View
