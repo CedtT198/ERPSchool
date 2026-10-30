@@ -125,7 +125,7 @@ $menuGroups[] = $currentGroup;
                                     <span x-data="{ count: {{ (int) $waitingPortalRequests }} }"
                                         x-on:portal-requests-counted.window="count = $event.detail.count"
                                         x-show="count > 0" x-cloak
-                                        class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground group-data-[collapsible=icon]:hidden"
+                                        class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-red-600 px-1.5 text-xs font-semibold leading-5 text-white group-data-[collapsible=icon]:hidden"
                                         x-text="count > 99 ? '99+' : count"
                                         role="status"
                                         aria-label="Requests waiting for the school"></span>
