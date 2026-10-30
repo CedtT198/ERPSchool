@@ -11,6 +11,7 @@ use App\Models\CampusMoveRequest;
 use App\Models\DataSharingRequest;
 use App\Models\Incident;
 use App\Models\Organization;
+use App\Models\PortalRequest;
 use App\Models\School;
 use App\Models\StaffLeaveRequest;
 use App\Models\StaffProfile;
@@ -320,6 +321,7 @@ class Menu extends Component
                 'icon' => 'message-square',
                 'route' => 'portal-requests.index',
                 'can' => 'read portal request',
+                'badge' => 'portal-requests',
             ],
             [
                 'type' => 'menu-item',
@@ -507,7 +509,17 @@ class Menu extends Component
 
     public function render()
     {
-        return view('livewire.layouts.menu');
+        $user = auth()->user();
+
+        // Requests still waiting for the school: neither answered nor declined.
+        $waitingPortalRequests = current_school() !== null
+            && $user !== null
+            && !$user->isPortalOnly()
+            && $user->can('read portal request')
+                ? PortalRequest::query()->inSchool()->open()->count()
+                : 0;
+
+        return view('livewire.layouts.menu', compact('waitingPortalRequests'));
     }
 
     /**
