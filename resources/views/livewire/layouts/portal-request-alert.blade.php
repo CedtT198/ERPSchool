@@ -1,4 +1,4 @@
-<div @if ($enabled) wire:poll.20s="check" wire:init="check" @endif>
+<div @if ($enabled) wire:poll.10s.keep-alive="check" wire:init="check" @endif>
     @if ($enabled)
         <div
             x-data="{
@@ -10,6 +10,7 @@
                 },
             }"
             x-on:portal-request-arrived.window="show($event.detail)"
+            x-on:visibilitychange.document="if (document.visibilityState === 'visible') $wire.check()"
             class="pointer-events-none fixed bottom-4 right-4 z-[70] flex w-full max-w-sm flex-col p-0 sm:p-0"
         >
             <div
