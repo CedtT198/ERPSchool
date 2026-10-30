@@ -57,6 +57,9 @@
         </april:sidebar-layout>
     </div>
     @livewire('display-status')
+    @auth
+        <livewire:layouts.portal-request-alert />
+    @endauth
 </body>
 @livewireScriptConfig
 @stack('scripts')
