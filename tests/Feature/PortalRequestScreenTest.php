@@ -7,6 +7,7 @@ use App\Enums\Feature;
 use App\Enums\PortalArea;
 use App\Enums\PortalRequestStatus;
 use App\Enums\PortalRequestType;
+use App\Livewire\Layouts\PortalRequestAlert;
 use App\Livewire\PortalRequestInbox;
 use App\Livewire\PortalRequests;
 use App\Models\PortalRequest;
@@ -194,6 +195,41 @@ class PortalRequestScreenTest extends TestCase
         $this->actingAs($guardian)
             ->get(route('portal.requests.index', $enrollment))
             ->assertNotFound();
+    }
+
+    public function test_the_sidebar_counts_requests_still_waiting_for_the_school(): void
+    {
+        $this->authorized_user(['read portal request', 'answer portal request']);
+        $waiting = $this->request($this->enrollment(), 'A copy of the result slip');
+        $declined = $this->request($this->enrollment(), 'A letter for the bank');
+        app(SubmitPortalRequest::class)->changeStatus(
+            request: $declined,
+            status: PortalRequestStatus::Declined,
+            actor: auth()->user(),
+        );
+
+        Livewire::test(\App\Livewire\Layouts\Menu::class)
+            ->assertSee('x-data="{ count: 1 }"', false);
+
+        $this->assertTrue($waiting->status->isOpen());
+    }
+
+    public function test_the_school_is_told_when_a_new_request_arrives(): void
+    {
+        $this->authorized_user(['read portal request']);
+
+        $component = Livewire::test(PortalRequestAlert::class)
+            ->call('check')
+            ->assertNotDispatched('portal-request-arrived')
+            ->assertDispatched('portal-requests-counted', count: 0);
+
+        $this->request($this->enrollment(), 'A copy of the result slip');
+
+        $component->call('check')
+            ->assertDispatched('portal-request-arrived', count: 1, subject: 'A copy of the result slip')
+            ->assertDispatched('portal-requests-counted', count: 1);
+
+        $component->call('check')->assertNotDispatched('portal-request-arrived');
     }
 
     public function test_the_school_inbox_starts_empty(): void
