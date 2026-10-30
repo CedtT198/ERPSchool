@@ -120,6 +120,16 @@ $menuGroups[] = $currentGroup;
                                 wire:current.exact="bg-sidebar-accent font-medium text-sidebar-accent-foreground">
                                 <x-icon :name="'lucide-'.($menuItem['icon'] ?? 'circle')" class="w-4 shrink-0" />
                                 <span>{{$menuItem['text']}}</span>
+                                @if (($menuItem['badge'] ?? null) === 'portal-requests')
+                                    {{-- The alert component announces fresh counts while the page stays open. --}}
+                                    <span x-data="{ count: {{ (int) $waitingPortalRequests }} }"
+                                        x-on:portal-requests-counted.window="count = $event.detail.count"
+                                        x-show="count > 0" x-cloak
+                                        class="ml-auto inline-flex min-w-5 items-center justify-center rounded-full bg-primary px-1.5 text-xs font-semibold leading-5 text-primary-foreground group-data-[collapsible=icon]:hidden"
+                                        x-text="count > 99 ? '99+' : count"
+                                        role="status"
+                                        aria-label="Requests waiting for the school"></span>
+                                @endif
                             </april:sidebar-menu-button-link>
                         </april:sidebar-menu-item>
                         @endif
