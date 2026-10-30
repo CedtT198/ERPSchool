@@ -26,17 +26,16 @@ class PortalRequestAlert extends Component
 
         $key = 'portal_requests.notified_id.'.current_school_id();
         $newestId = (int) PortalRequest::query()->inSchool()->max('id');
-        $notifiedId = session($key);
 
-        // The first check of a session only sets the baseline, so opening a page
-        // never announces requests the person can already see in the sidebar.
-        if ($notifiedId === null) {
-            session([$key => $newestId]);
-        } elseif ($newestId > (int) $notifiedId) {
+        // A session that was never told about anything starts from zero, so the
+        // requests already waiting are announced once when the person arrives.
+        $notifiedId = (int) session($key, 0);
+
+        if ($newestId > $notifiedId) {
             $arrived = PortalRequest::query()
                 ->inSchool()
                 ->open()
-                ->where('id', '>', (int) $notifiedId)
+                ->where('id', '>', $notifiedId)
                 ->with(['studentRecord.user:id,name', 'requestedBy:id,name'])
                 ->latest('id')
                 ->get();
